@@ -1,0 +1,1281 @@
+/* ==========================================================================
+   ROUGE ROASTERY — Specialty Coffee & Espresso Bar
+   Strict Red & White Palette | Shared Stylesheet for index.html & menu.html
+   ========================================================================== */
+
+:root {
+  /* Strict Red & White Color System */
+  --white: #ffffff;
+  --white-tint: #fff5f6;
+  --white-blush: #fdecef;
+
+  --red-primary: #c8102e;
+  --red-hover: #a50d26;
+  --red-deep: #8f0b20;
+  --red-ink: #730819;
+  --red-bright: #e31837;
+
+  --border-red: rgba(200, 16, 46, 0.18);
+  --border-red-strong: rgba(200, 16, 46, 0.36);
+  --border-white: rgba(255, 255, 255, 0.28);
+
+  --shadow-red-sm: 0 8px 24px rgba(143, 11, 32, 0.08);
+  --shadow-red-md: 0 16px 38px rgba(143, 11, 32, 0.14);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout & Motion */
+  --container-max: 1160px;
+  --nav-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --transition: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--red-ink);
+  background-color: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--red-primary);
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  z-index: 2000;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-primary);
+  outline-offset: 3px;
+}
+
+.section--red :focus-visible,
+.hero :focus-visible,
+.page-banner :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--white);
+}
+
+/* Layout Helpers */
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4rem, 7vw, 6rem);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.section--white {
+  background-color: var(--white);
+  color: var(--red-ink);
+}
+
+.section--tint {
+  background-color: var(--white-tint);
+  color: var(--red-ink);
+  border-block: 1px solid var(--border-red);
+}
+
+.section--red {
+  background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-deep) 100%);
+  color: var(--white);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+  margin-bottom: 0.85rem;
+}
+
+.section--red .eyebrow,
+.hero .eyebrow,
+.page-banner .eyebrow {
+  color: var(--white);
+  opacity: 0.9;
+}
+
+.section-title {
+  font-size: clamp(2.15rem, 4vw, 3.25rem);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  color: var(--red-deep);
+  max-width: 60ch;
+}
+
+.section--red .section-lead {
+  color: var(--white-blush);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--red {
+  background-color: var(--red-primary);
+  color: var(--white);
+  border-color: var(--red-primary);
+}
+
+.btn--red:hover {
+  background-color: var(--red-hover);
+  border-color: var(--red-hover);
+  box-shadow: var(--shadow-red-sm);
+}
+
+.btn--white {
+  background-color: var(--white);
+  color: var(--red-primary);
+  border-color: var(--white);
+}
+
+.btn--white:hover {
+  background-color: var(--white-blush);
+  border-color: var(--white-blush);
+}
+
+.btn--outline-white {
+  background-color: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.btn--outline-white:hover {
+  background-color: var(--white);
+  color: var(--red-primary);
+  border-color: var(--white);
+}
+
+.btn--outline-red {
+  background-color: transparent;
+  color: var(--red-primary);
+  border-color: var(--red-primary);
+}
+
+.btn--outline-red:hover {
+  background-color: var(--red-primary);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   Shared Header & Pure-CSS Mobile Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--red-primary);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--red-primary);
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  cursor: pointer;
+  border: 1.5px solid var(--border-red-strong);
+  border-radius: var(--radius-sm);
+}
+
+.nav-toggle-label span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--red-primary);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1.85rem;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+  padding-block: 0.35rem;
+  transition: color var(--transition);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--red-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link--active {
+  color: var(--red-primary);
+}
+
+.nav-link:hover::after,
+.nav-link--active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-cta {
+  padding: 0.62rem 1.25rem;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   Page 1: Home — Hero Section
+   ========================================================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-deep) 68%, var(--red-ink) 100%);
+  color: var(--white);
+  padding-block: clamp(4rem, 8vw, 6.25rem);
+  overflow: hidden;
+  border-bottom: 4px solid var(--white);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 6vw, 4.85rem);
+  line-height: 1.02;
+  margin-bottom: 1.25rem;
+  color: var(--white);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+  color: var(--white-blush);
+  max-width: 52ch;
+  margin-bottom: 2.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-showcase {
+  background-color: var(--white);
+  color: var(--red-ink);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 24px 52px rgba(115, 8, 25, 0.35);
+  border: 2px solid var(--white);
+}
+
+.hero-illustration {
+  background-color: var(--white-tint);
+  border: 1.5px solid var(--border-red);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero-illustration svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-red);
+  font-size: 0.92rem;
+}
+
+.hero-stat-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hero-stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+}
+
+.hero-stat-value {
+  font-weight: 600;
+  color: var(--red-ink);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Page 1: Home — Roastery Story & Metrics
+   ========================================================================== */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.25rem);
+  align-items: center;
+}
+
+.story-copy p {
+  font-size: 1.02rem;
+  color: var(--red-deep);
+}
+
+.story-copy p + p {
+  margin-top: 1.1rem;
+}
+
+.story-quote {
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.35rem;
+  border-left: 4px solid var(--red-primary);
+  background-color: var(--white-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-style: italic;
+  line-height: 1.32;
+  color: var(--red-ink);
+}
+
+.story-quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+}
+
+.story-highlights {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.highlight-card {
+  background-color: var(--white);
+  border: 1.5px solid var(--border-red);
+  border-left: 5px solid var(--red-primary);
+  border-radius: var(--radius-md);
+  padding: 1.45rem 1.65rem;
+  box-shadow: var(--shadow-red-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.highlight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-red-md);
+}
+
+.highlight-metric {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--red-primary);
+  line-height: 1;
+  margin-bottom: 0.45rem;
+}
+
+.highlight-title {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--red-ink);
+  margin-bottom: 0.3rem;
+}
+
+.highlight-desc {
+  font-size: 0.92rem;
+  color: var(--red-deep);
+}
+
+/* ==========================================================================
+   Page 1: Home — Featured Coffee Cards
+   ========================================================================== */
+.coffee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.coffee-card {
+  background-color: var(--white);
+  border: 1.5px solid var(--border-red);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-red-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.coffee-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-red-md);
+}
+
+.coffee-card-media {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(145deg, var(--red-primary) 0%, var(--red-deep) 100%);
+  display: grid;
+  place-items: center;
+  padding: 1.75rem;
+}
+
+.coffee-card-media svg {
+  width: 120px;
+  height: 120px;
+  transition: transform var(--transition);
+}
+
+.coffee-card:hover .coffee-card-media svg {
+  transform: scale(1.07);
+}
+
+.coffee-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.coffee-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red-primary);
+}
+
+.coffee-card-price {
+  font-size: 0.95rem;
+  color: var(--red-ink);
+  letter-spacing: 0.02em;
+}
+
+.coffee-card-title {
+  font-size: 1.6rem;
+  color: var(--red-ink);
+  margin-bottom: 0.5rem;
+}
+
+.coffee-card-desc {
+  font-size: 0.94rem;
+  color: var(--red-deep);
+}
+
+/* ==========================================================================
+   Page 1: Home — Brew Methods Band (Red Background)
+   ========================================================================== */
+.brew-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.brew-item {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--border-white);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.brew-item:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-3px);
+}
+
+.brew-item h3 {
+  font-size: 1.65rem;
+  color: var(--white);
+  margin-bottom: 0.65rem;
+}
+
+.brew-item p {
+  font-size: 0.94rem;
+  color: var(--white-blush);
+}
+
+.brew-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 1.5px solid var(--white);
+  padding-bottom: 2px;
+}
+
+.brew-link:hover {
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Page 1: Home — Hours & Coffee Club Form
+   ========================================================================== */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.visit-card,
+.club-form-card {
+  background-color: var(--white);
+  border: 1.5px solid var(--border-red);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-red-sm);
+}
+
+.visit-block + .visit-block {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-red);
+}
+
+.visit-label {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+  margin-bottom: 0.55rem;
+}
+
+.visit-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px dashed var(--border-red);
+}
+
+.visit-list li:last-child {
+  border-bottom: 0;
+}
+
+.visit-list span:last-child {
+  font-weight: 600;
+  color: var(--red-primary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-ink);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--red-ink);
+  background-color: var(--white-tint);
+  border: 1.5px solid var(--border-red-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.9rem;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(143, 11, 32, 0.52);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--red-primary);
+  background-color: var(--white);
+}
+
+.form-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.form-note {
+  font-size: 0.84rem;
+  color: var(--red-deep);
+}
+
+.form-confirmation {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--red-primary);
+  color: var(--white);
+  font-size: 0.93rem;
+}
+
+.form-confirmation:target {
+  display: block;
+}
+
+/* ==========================================================================
+   Page 2: Menu Page (menu.html)
+   ========================================================================== */
+.page-banner {
+  background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-deep) 100%);
+  color: var(--white);
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  border-bottom: 3px solid var(--white);
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-blush);
+  margin-bottom: 1.15rem;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page-banner-title {
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  color: var(--white);
+  margin-bottom: 0.9rem;
+}
+
+.page-banner-lead {
+  font-size: 1.06rem;
+  color: var(--white-blush);
+  max-width: 58ch;
+  margin-bottom: 1.75rem;
+}
+
+.menu-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.4rem;
+  font-size: 0.85rem;
+  color: var(--white);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--red-primary);
+  color: var(--red-primary);
+  background-color: var(--white);
+}
+
+.badge--filled {
+  background-color: var(--red-primary);
+  color: var(--white);
+  border-color: var(--red-primary);
+}
+
+.page-banner .badge {
+  border-color: var(--white);
+  background-color: transparent;
+  color: var(--white);
+}
+
+.page-banner .badge--filled {
+  background-color: var(--white);
+  color: var(--red-primary);
+}
+
+/* Sticky Menu Category Subnav */
+.menu-subnav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 900;
+  background-color: var(--white);
+  border-bottom: 1.5px solid var(--border-red);
+}
+
+.menu-subnav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  overflow-x: auto;
+  padding-block: 0.95rem;
+  scrollbar-width: none;
+}
+
+.menu-subnav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-subnav-link {
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.menu-subnav-link:hover {
+  background-color: var(--red-primary);
+  color: var(--white);
+}
+
+/* Menu Category Sections */
+.menu-category {
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  scroll-margin-top: calc(var(--nav-height) + 56px);
+}
+
+.menu-category--tint {
+  background-color: var(--white-tint);
+  border-block: 1px solid var(--border-red);
+}
+
+.menu-category-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--red-primary);
+}
+
+.menu-category-title {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  color: var(--red-ink);
+}
+
+.menu-category-note {
+  font-size: 0.95rem;
+  color: var(--red-deep);
+  margin-top: 0.35rem;
+}
+
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.menu-item-card {
+  background-color: var(--white);
+  border: 1.5px solid var(--border-red);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-red-sm);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.menu-item-card:hover {
+  border-color: var(--red-primary);
+  transform: translateY(-2px);
+}
+
+.menu-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu-item-name-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.menu-item-name {
+  font-size: 1.4rem;
+  color: var(--red-ink);
+}
+
+.menu-item-price {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--red-primary);
+  white-space: nowrap;
+}
+
+.menu-item-desc {
+  font-size: 0.93rem;
+  color: var(--red-deep);
+}
+
+.menu-item-meta {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-red);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+}
+
+/* Roaster's Flight Featured Red Card */
+.flight-card {
+  background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-deep) 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  box-shadow: var(--shadow-red-md);
+}
+
+.flight-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.flight-stat {
+  border: 1.5px solid var(--border-white);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1.2rem;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.flight-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.flight-stat span {
+  font-size: 0.78rem;
+  color: var(--white-blush);
+}
+
+.flight-steps {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.flight-step {
+  background-color: var(--white);
+  color: var(--red-ink);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
+}
+
+.flight-step-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+  margin-bottom: 0.2rem;
+}
+
+.flight-step-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Bottom CTA Strip */
+.cta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Shared Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--red-ink);
+  color: var(--white);
+  padding-block: 4rem 2rem;
+  border-top: 4px solid var(--red-primary);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr 0.85fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-white);
+}
+
+.footer-brand {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.footer-text {
+  font-size: 0.93rem;
+  color: var(--white-blush);
+  max-width: 40ch;
+}
+
+.footer-heading {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.footer-links li + li {
+  margin-top: 0.5rem;
+}
+
+.footer-links a,
+.footer-links li {
+  font-size: 0.92rem;
+  color: var(--white-blush);
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.83rem;
+  color: var(--white-blush);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 980px) {
+  .hero-grid,
+  .story-grid,
+  .visit-grid,
+  .flight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .coffee-grid,
+  .brew-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-toggle-label {
+    display: flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border-bottom: 2px solid var(--red-primary);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 1.75rem;
+    box-shadow: var(--shadow-red-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  .nav-toggle:checked ~ .site-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle:checked + .nav-toggle-label span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked + .nav-toggle-label span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .coffee-grid,
+  .brew-grid,
+  .menu-items-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

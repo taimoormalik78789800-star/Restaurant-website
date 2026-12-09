@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="bbqTitle bbqDesc">
+  <title id="bbqTitle">Charcoal Seekh Kebab &amp; Malai Boti Platter</title>
+  <desc id="bbqDesc">Editorial illustration of charcoal-grilled Pakistani seekh kebabs, creamy malai boti skewers, lamb chops, pickled red onion rings, lemon wedges, and twin chutneys on a brass-rimmed platter.</desc>
+  <defs>
+    <radialGradient id="bbqBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#2a211c"/>
+      <stop offset="65%" stop-color="#1a1411"/>
+      <stop offset="100%" stop-color="#0f0b09"/>
+    </radialGradient>
+    <linearGradient id="seekhGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b3b1d"/>
+      <stop offset="50%" stop-color="#a84a27"/>
+      <stop offset="100%" stop-color="#6b2811"/>
+    </linearGradient>
+    <linearGradient id="malaiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcba"/>
+      <stop offset="65%" stop-color="#d7b37c"/>
+      <stop offset="100%" stop-color="#9c6f3c"/>
+    </linearGradient>
+    <filter id="bbqShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#070504" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bbqBg)"/>
+
+  <!-- Brass-Rimmed Dark Slate Platter -->
+  <g transform="translate(400 305)" filter="url(#bbqShadow)">
+    <ellipse cx="0" cy="0" rx="310" ry="205" fill="#9c733a" stroke="#d1a666" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="292" ry="188" fill="#1e1917"/>
+    <ellipse cx="0" cy="0" rx="278" ry="176" fill="#251f1c"/>
+
+    <!-- Charred Seekh Kebabs (left side) -->
+    <g transform="translate(-115 -35) rotate(-22)">
+      <!-- Kebab 1 -->
+      <rect x="-105" y="-54" width="210" height="32" rx="16" fill="url(#seekhGrad)"/>
+      <g stroke="#2a1108" stroke-width="3.5" opacity="0.65">
+        <line x1="-65" y1="-54" x2="-55" y2="-22"/>
+        <line x1="-20" y1="-54" x2="-10" y2="-22"/>
+        <line x1="25" y1="-54" x2="35" y2="-22"/>
+        <line x1="65" y1="-54" x2="75" y2="-22"/>
+      </g>
+      <!-- Kebab 2 -->
+      <rect x="-95" y="-6" width="210" height="32" rx="16" fill="url(#seekhGrad)"/>
+      <g stroke="#2a1108" stroke-width="3.5" opacity="0.65">
+        <line x1="-55" y1="-6" x2="-45" y2="26"/>
+        <line x1="-10" y1="-6" x2="0" y2="26"/>
+        <line x1="35" y1="-6" x2="45" y2="26"/>
+        <line x1="75" y1="-6" x2="85" y2="26"/>
+      </g>
+      <!-- Kebab 3 -->
+      <rect x="-85" y="42" width="205" height="32" rx="16" fill="url(#seekhGrad)"/>
+      <g stroke="#2a1108" stroke-width="3.5" opacity="0.65">
+        <line x1="-45" y1="42" x2="-35" y2="74"/>
+        <line x1="0" y1="42" x2="10" y2="74"/>
+        <line x1="45" y1="42" x2="55" y2="74"/>
+        <line x1="85" y1="42" x2="95" y2="74"/>
+      </g>
+    </g>
+
+    <!-- Creamy Chicken Malai Boti Pieces (top right) -->
+    <g transform="translate(88 -45)">
+      <path d="M-55,-34 C-32,-48 -4,-38 2,-16 C8,8 -18,24 -46,16 C-68,8 -74,-20 -55,-34 Z" fill="url(#malaiGrad)"/>
+      <path d="M12,-46 C36,-58 66,-44 70,-20 C74,4 44,18 18,8 C-4,-2 -8,-34 12,-46 Z" fill="url(#malaiGrad)"/>
+      <path d="M84,-22 C108,-32 134,-18 134,8 C134,32 104,42 80,30 C60,18 62,-12 84,-22 Z" fill="url(#malaiGrad)"/>
+      <path d="M-12,18 C12,6 44,18 46,42 C48,66 18,80 -8,68 C-30,58 -32,30 -12,18 Z" fill="url(#malaiGrad)"/>
+      <!-- Charcoal grill marks on Malai Boti -->
+      <g stroke="#3d2412" stroke-width="3" stroke-linecap="round" opacity="0.65">
+        <line x1="-44" y1="-22" x2="-18" y2="-10"/>
+        <line x1="22" y1="-32" x2="50" y2="-18"/>
+        <line x1="94" y1="-6" x2="118" y2="8"/>
+        <line x1="-2" y1="34" x2="26" y2="46"/>
+      </g>
+    </g>
+
+    <!-- Pickled Red Onion Rings & Lemon Wedges (bottom center/right) -->
+    <g fill="none" stroke-width="4.5">
+      <circle cx="-12" cy="88" r="24" stroke="#9e2f52"/>
+      <circle cx="-12" cy="88" r="16" stroke="#c75478" stroke-width="2.5"/>
+      <circle cx="28" cy="102" r="22" stroke="#9e2f52"/>
+      <circle cx="28" cy="102" r="14" stroke="#c75478" stroke-width="2.5"/>
+    </g>
+    <!-- Lemon wedges -->
+    <g transform="translate(120 96) rotate(-18)">
+      <path d="M-32,0 A32,32 0 0,0 32,0 Z" fill="#e9c440" stroke="#f7e28b" stroke-width="3"/>
+    </g>
+    <g transform="translate(178 66) rotate(24)">
+      <path d="M-28,0 A28,28 0 0,0 28,0 Z" fill="#e9c440" stroke="#f7e28b" stroke-width="3"/>
+    </g>
+
+    <!-- Twin Copper Chutney Bowls -->
+    <g transform="translate(-210 92)">
+      <circle cx="0" cy="0" r="42" fill="#a86a3a" stroke="#d89d65" stroke-width="2"/>
+      <circle cx="0" cy="0" r="34" fill="#4f7c3c"/>
+    </g>
+    <g transform="translate(215 -98)">
+      <circle cx="0" cy="0" r="40" fill="#a86a3a" stroke="#d89d65" stroke-width="2"/>
+      <circle cx="0" cy="0" r="32" fill="#6d2318"/>
+    </g>
+  </g>
+</svg>

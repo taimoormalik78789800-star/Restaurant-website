@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="chaatTitle chaatDesc">
+  <title id="chaatTitle">Lahori Samosa Chaat &amp; Crispy Pakora Platter</title>
+  <desc id="chaatDesc">Editorial illustration of crispy samosa chaat topped with yogurt, tamarind glaze, mint chutney, sev, and pomegranate seeds on a hand-glazed ceramic plate.</desc>
+  <defs>
+    <radialGradient id="chaatBg" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#38281e"/>
+      <stop offset="65%" stop-color="#211712"/>
+      <stop offset="100%" stop-color="#130d0a"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="45%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fbf7ef"/>
+      <stop offset="70%" stop-color="#e5dac7"/>
+      <stop offset="100%" stop-color="#bfb099"/>
+    </radialGradient>
+    <linearGradient id="samosaCrust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecc073"/>
+      <stop offset="65%" stop-color="#cd8834"/>
+      <stop offset="100%" stop-color="#965619"/>
+    </linearGradient>
+    <filter id="chaatShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#080503" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#chaatBg)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c79f61" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Ceramic Serving Plate -->
+  <g transform="translate(385 305)" filter="url(#chaatShadow)">
+    <circle cx="0" cy="0" r="235" fill="url(#plateGrad)" stroke="#c79f61" stroke-width="3"/>
+    <circle cx="0" cy="0" r="204" fill="#f3ecdf" stroke="#d4c4ab" stroke-width="1.5"/>
+
+    <!-- Chickpea & Spiced Yogurt Base -->
+    <ellipse cx="0" cy="12" rx="158" ry="136" fill="#ebe0cc"/>
+    <ellipse cx="-12" cy="6" rx="132" ry="110" fill="#fbf8f0"/>
+
+    <!-- Golden Crispy Samosas Nestled on Top -->
+    <g transform="translate(-52 -24) rotate(-14)">
+      <path d="M0,-72 L76,48 L-76,48 Z" fill="url(#samosaCrust)" stroke="#8b4e16" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-40,18 Q0,4 40,18" fill="none" stroke="#f7d89c" stroke-width="3" opacity="0.65"/>
+    </g>
+    <g transform="translate(56 8) rotate(18)">
+      <path d="M0,-70 L74,46 L-74,46 Z" fill="url(#samosaCrust)" stroke="#8b4e16" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-38,16 Q0,2 38,16" fill="none" stroke="#f7d89c" stroke-width="3" opacity="0.65"/>
+    </g>
+
+    <!-- Swirls of Sweet Tamarind & Mint Chutney -->
+    <path d="M-110,-10 C-65,-45 -10,30 45,-25 C95,-72 125,-12 108,36" fill="none" stroke="#752517" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+    <path d="M-95,48 C-40,10 15,82 70,32 C102,4 128,45 102,82" fill="none" stroke="#4f7c3c" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+
+    <!-- Spiced Chickpeas -->
+    <g fill="#c98e49">
+      <circle cx="-86" cy="56" r="7"/>
+      <circle cx="-68" cy="72" r="6.5"/>
+      <circle cx="72" cy="-58" r="7"/>
+      <circle cx="92" cy="-42" r="6.5"/>
+      <circle cx="14" cy="84" r="7"/>
+      <circle cx="-24" cy="88" r="6.5"/>
+      <circle cx="-102" cy="-34" r="6.5"/>
+    </g>
+
+    <!-- Crispy Golden Sev Strands -->
+    <g stroke="#e7b64c" stroke-width="2.6" stroke-linecap="round">
+      <line x1="-22" y1="-26" x2="12" y2="-16"/>
+      <line x1="-8" y1="14" x2="26" y2="4"/>
+      <line x1="28" y1="-8" x2="54" y2="12"/>
+      <line x1="-48" y1="22" x2="-18" y2="34"/>
+      <line x1="12" y1="42" x2="46" y2="48"/>
+      <line x1="-12" y1="-54" x2="18" y2="-44"/>
+    </g>
+
+    <!-- Ruby Pomegranate Arils & Fresh Coriander -->
+    <g fill="#a31c36">
+      <circle cx="-32" cy="-4" r="4.8"/>
+      <circle cx="18" cy="-28" r="4.8"/>
+      <circle cx="48" cy="24" r="4.8"/>
+      <circle cx="-58" cy="40" r="4.8"/>
+      <circle cx="-4" cy="58" r="4.8"/>
+      <circle cx="74" cy="-16" r="4.5"/>
+    </g>
+    <g fill="#4f823a">
+      <ellipse cx="4" cy="-6" rx="10" ry="5" transform="rotate(-28 4 -6)"/>
+      <ellipse cx="14" cy="4" rx="9" ry="4.5" transform="rotate(32 14 4)"/>
+      <ellipse cx="-44" cy="-42" rx="9" ry="4.5" transform="rotate(-15 -44 -42)"/>
+    </g>
+  </g>
+
+  <!-- Small Brass Bowl of Tamarind Glaze (top right) -->
+  <g transform="translate(650 140)" filter="url(#chaatShadow)">
+    <circle cx="0" cy="0" r="58" fill="#a86a3a" stroke="#d89d65" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="46" fill="#6b2114"/>
+    <ellipse cx="-10" cy="-10" rx="16" ry="10" fill="#8f3220" opacity="0.6"/>
+  </g>
+</svg>
